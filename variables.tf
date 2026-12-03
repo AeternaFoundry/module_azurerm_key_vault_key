@@ -57,6 +57,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.key_vault_keys : (
+        contains(["EC", "EC-HSM", "RSA", "RSA-HSM"], v.key_type)
+      )
+    ])
+    error_message = "must be one of: EC, EC-HSM, RSA, RSA-HSM"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_keys : (
+        alltrue([for x in v.key_opts : contains(["decrypt", "encrypt", "sign", "unwrapKey", "verify", "wrapKey"], x)])
+      )
+    ])
+    error_message = "must be one of: decrypt, encrypt, sign, unwrapKey, verify, wrapKey"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.key_vault_keys : (
         v.release_policy == null || (can(jsondecode(v.release_policy.json)))
       )
     ])
@@ -70,6 +86,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 17 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 15 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
