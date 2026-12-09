@@ -21,6 +21,11 @@ Optional:
             - time_before_expiry (optional)
         - expire_after (optional)
         - notify_before_expiry (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -44,6 +49,12 @@ EOT
       }))
       expire_after         = optional(string)
       notify_before_expiry = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
