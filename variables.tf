@@ -71,7 +71,7 @@ EOT
         contains(["EC", "EC-HSM", "RSA", "RSA-HSM"], v.key_type)
       )
     ])
-    error_message = "must be one of: EC, EC-HSM, RSA, RSA-HSM"
+    error_message = "must be one of: \"EC\", \"EC-HSM\", \"RSA\", \"RSA-HSM\""
   }
   validation {
     condition = alltrue([
@@ -79,7 +79,7 @@ EOT
         alltrue([for x in v.key_opts : contains(["decrypt", "encrypt", "sign", "unwrapKey", "verify", "wrapKey"], x)])
       )
     ])
-    error_message = "must be one of: decrypt, encrypt, sign, unwrapKey, verify, wrapKey"
+    error_message = "must be one of: \"decrypt\", \"encrypt\", \"sign\", \"unwrapKey\", \"verify\", \"wrapKey\""
   }
   validation {
     condition = alltrue([
